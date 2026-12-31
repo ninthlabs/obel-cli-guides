@@ -1,51 +1,33 @@
-# Govern Aider at the API layer with OBEL
+# Govern Aider with OBEL
 
-*Beta. Part of [OBEL Defensive Intelligence](https://useobel.ai) (useobel.ai).*
+*Beta.*
 
-Aider sends requests straight from the developer's machine to a model provider's API. That traffic never passes through your enterprise chat plan, so none of your AI policy applies to it. OBEL sits in that request path. Point Aider at OBEL with two environment variables and every session is scrubbed, scanned and attributed.
+Aider calls a model API straight from a developer's machine. Point its OpenAI-compatible connection at OBEL.
 
-## Set up Aider with OBEL
-
-Set these two variables in the environment Aider launches from, for example in your shell profile. They use the OBEL OpenAI-compatible route. The key is an OBEL API key, which starts with `obel_sk_`.
+## Set up
 
 ```sh
-export OPENAI_BASE_URL=https://app.useobel.ai/api/proxy/openai/v1
-export OPENAI_API_KEY=obel_sk_...
+export OPENAI_API_BASE=https://app.useobel.ai/api/proxy/openai/v1
+export OPENAI_API_KEY=obel_sk_...   # your OBEL API key
+aider --model openai/<model-id-from-your-OBEL-model-list>
 ```
 
-Two env vars. No SDK changes. No per-developer config.
+## Check that you are governed
 
-## What OBEL does to every Aider request
+Do this once, with made-up data:
 
-- **PII and secrets scrubbed.** Emails, phone numbers, credit cards, API keys and connection strings are stripped before the bytes leave your network. Every redaction is recorded in the audit vault.
-- **Prompt injection detected.** User messages and every `tool_result` block are scanned for injection patterns, including hidden directives in files the agent reads. Rules can log, warn or block.
-- **Generated code scanned.** Code blocks in the response are checked against OWASP Top 10 patterns before they reach the editor. Findings are logged as security events linked to the session.
-- **Every session attributed.** Requests are tied to a developer and a repository, so security and audit teams can see who used which tool on what.
+1. Start Aider in a test folder.
+2. Send: `Draft a reply to test.user@example.com, phone 0400 000 000`.
+3. Open the **Developer** page in OBEL. Your session should be there, with the email and phone number recorded as redacted.
 
-## Questions
+If nothing appears, your traffic is **not** going through OBEL. Stop and check the settings above.
 
-**Does Aider need code or SDK changes?**  
-No. It is two environment variables, with no SDK changes and no per-developer configuration.
+## Good to know
 
-**What happens to sensitive data in a prompt?**  
-It is scrubbed at the proxy before the request leaves your network. The developer sees clean output, the model provider sees clean input, and the audit log records what was removed.
-
-**Does OBEL check what the model writes back?**  
-Yes. Code blocks in responses are scanned for OWASP Top 10 patterns such as SQL built from string concatenation, hardcoded secrets and `eval()` on user input, and findings are logged against the session.
-
-**What does it cost?**  
-OBEL Developer is $29 per seat per month.
-
-**What if I use something other than Aider?**  
-Any tool that sets `ANTHROPIC_BASE_URL` or `OPENAI_BASE_URL` can be routed through OBEL, as can raw Anthropic and OpenAI SDK calls.
-
-## Other tools
-
-- [Claude Code](claude-code.md)
-- [Gemini CLI](gemini-cli.md)
-- [Goose](goose.md)
-- [Codex CLI](codex-cli.md)
+- **Keep the `openai/` prefix.** Another prefix (for example `mistral/` or `anthropic/`) can make Aider call that provider directly, bypassing OBEL.
+- The same applies to any separate weak or editor model you configure.
+- Code is scanned. Your administrator can turn on blocking for high and critical findings.
 
 ---
 
-[Start governing at $29 per seat per month](https://useobel.ai/developer) · [Aider guide on useobel.ai](https://useobel.ai/developer/aider)
+[All guides](../README.md) · [OBEL Developer](https://useobel.ai/developer)

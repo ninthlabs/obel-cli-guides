@@ -1,50 +1,41 @@
 # OBEL CLI guides
 
-Setup guides for governing AI coding tools at the API layer with [OBEL Defensive Intelligence](https://useobel.ai) (useobel.ai), an AI governance gateway.
+**Your developers' AI coding tools send code to model providers. Can you see what goes out?**
 
-AI coding tools such as Claude Code, Aider, Gemini CLI, Goose and Codex CLI call a model API directly from the developer's machine, so an enterprise chat plan and its policies never see that traffic. OBEL sits in that request path. Point the tool at the OBEL proxy with two environment variables. No SDK changes, no per-developer config.
+Tools such as Claude Code, Codex CLI and Aider call a model API straight from a developer's machine, so your chat plan and its policies never see that traffic. [OBEL](https://useobel.ai) is an AI governance gateway that sits in the path: point the tool at OBEL, use an OBEL API key, and keep working the way you did.
 
-## Supported tools
-
-| Tool | Maker | Status | OBEL route |
-| --- | --- | --- | --- |
-| [Claude Code](guides/claude-code.md) | Anthropic | GA | Anthropic |
-| [Aider](guides/aider.md) | Aider | Beta | OpenAI-compatible |
-| [Gemini CLI](guides/gemini-cli.md) | Google | Beta | Google |
-| [Goose](guides/goose.md) | Block | Beta | OpenAI-compatible |
-| [Codex CLI](guides/codex-cli.md) | OpenAI | Beta | OpenAI-compatible |
-
-Any other tool that sets `ANTHROPIC_BASE_URL` or `OPENAI_BASE_URL` can be routed through OBEL, as can raw Anthropic and OpenAI SDK calls.
-
-## Quick start
+## 60-second start (Claude Code)
 
 ```sh
-# Claude Code
 export ANTHROPIC_BASE_URL=https://app.useobel.ai/api/proxy/anthropic
-export ANTHROPIC_API_KEY=obel_sk_...
-
-# Aider, Goose, Codex CLI
-export OPENAI_BASE_URL=https://app.useobel.ai/api/proxy/openai/v1
-export OPENAI_API_KEY=obel_sk_...
-
-# Gemini CLI
-export GEMINI_API_URL=https://app.useobel.ai/api/proxy/google/v1beta
-export GEMINI_API_KEY=obel_sk_...
+export ANTHROPIC_API_KEY=obel_sk_...   # your OBEL API key
+claude
 ```
 
-`obel_sk_...` is a placeholder. Use your own OBEL API key.
+`obel_sk_...` is a placeholder. Never commit a real key.
 
-## What OBEL does to every request
+## Guides
 
-- **PII and secrets scrubbed** before the bytes leave your network, with each redaction recorded in the audit vault.
-- **Prompt injection detected** in user messages and every `tool_result` block, with rules that can log, warn or block.
-- **Generated code scanned** against OWASP Top 10 patterns before it reaches the editor.
-- **Every session attributed** to a developer and a repository.
+| Tool | Status |
+| --- | --- |
+| [Claude Code](guides/claude-code.md) | Generally available |
+| [Aider](guides/aider.md) | Beta |
+| [Goose](guides/goose.md) | Beta |
+| [Gemini CLI](guides/gemini-cli.md) | Beta |
+| [Codex CLI](guides/codex-cli.md) | Beta |
 
-## Pricing
+Each guide ends with a short check that proves your traffic is going through OBEL.
 
-OBEL Developer is $29 per seat per month. See [https://useobel.ai/developer](https://useobel.ai/developer).
+## What you get
 
-## About
+- **Less leaves your hands.** Personal data and secrets are scrubbed before a request reaches the model provider.
+- **An audit trail.** Sessions are recorded against the developer who ran them.
+- **Policy packs.** Prompt injection rules, code security checks and repository attribution (Claude Code) that your administrator switches on, with optional blocking of high and critical code findings.
 
-OBEL is built by [ninthLABS Ventures](https://ninthlabs.ai). This repository holds the public setup guides. The product itself is not open source. The same guides are published at [https://useobel.ai/developer](https://useobel.ai/developer).
+Requests are processed by the OBEL service before they are forwarded to the model provider.
+
+## Get started
+
+[OBEL Developer](https://useobel.ai/developer) is $29 per seat per month.
+
+OBEL is built by [ninthLABS Ventures](https://ninthlabs.ai). These guides are public; the product is not open source.
